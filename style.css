@@ -1,0 +1,536 @@
+/* ---------- Màu & cỡ chữ ---------- */
+:root {
+  --paper: #ece6d8;
+  --ink: #17150f;
+  --faint: rgba(23, 21, 15, .28);
+  --accent: #b4441b;           /* đỏ gạch: hover, chọn chữ */
+  --focus: #b4441b;
+
+  --fs-sm: 1.12rem;
+  --fs-base: 1.32rem;
+  --fs-md: 1.6rem;
+  --fs-xl: clamp(3rem, 13vw, 4.4rem);
+
+  --pad: 2rem;
+  color-scheme: light;
+}
+
+/* Tối: nền than đen, chữ đỏ san hô */
+:root[data-mode="dark"] {
+  --paper: #121110;
+  --ink: #ee5846;
+  --faint: rgba(238, 88, 70, .4);
+  --accent: #ffb5a6;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --paper: #121110;
+    --ink: #ee5846;
+    --faint: rgba(238, 88, 70, .4);
+    --accent: #ffb5a6;
+    --focus: #ffffff;
+    color-scheme: dark;
+  }
+}
+
+@media (max-width: 499px) {
+  :root { --pad: 1.25rem; }
+}
+
+/* ---------- Nền tảng ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  justify-content: center;
+  background-color: var(--paper);
+  /* Vân giấy: nhiễu SVG phủ mờ lên màu nền */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-text-stroke: .2px currentColor;   /* nét dày nhẹ, như mực thấm giấy */
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+
+.page {
+  width: min(500px, 100vw);
+  padding: calc(var(--pad) * 2.5) var(--pad) var(--pad);
+}
+
+/* ---------- Link ---------- */
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-style: wavy; color: var(--accent); }
+a:active { position: relative; top: 1px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 6px 6px 0 3px var(--ink);
+}
+
+.skip-link {
+  position: fixed; left: 1em; top: 1em; z-index: 10;
+  padding: .4em 1em;
+  background: var(--paper);
+  clip-path: inset(50%);
+}
+.skip-link:focus { clip-path: none; }
+
+/* ---------- Đầu trang ---------- */
+.masthead { text-align: center; margin-bottom: 3.5rem; }
+
+.kicker {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  letter-spacing: .05em;
+}
+.kicker::before, .kicker::after { content: " ✦ "; font-style: normal; font-size: .7em; vertical-align: .15em; }
+
+h1 {
+  margin-top: .4rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+/* ---------- Nội dung ---------- */
+.content > * + * { margin-top: 1lh; }
+
+/* Chữ cái đầu cỡ lớn */
+.lede::first-letter {
+  float: left;
+  margin: .08em .08em 0 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 3.4em;
+  line-height: .8;
+}
+
+blockquote {
+  clear: both;
+  position: relative;
+  margin-top: 2lh !important;
+  padding: 1.1em 0 1em 1.6em;
+  border-top: 2px solid var(--faint);
+  border-bottom: 2px solid var(--faint);
+  font-style: italic;
+}
+blockquote::before {
+  content: "“";
+  position: absolute; left: 0; top: .55em;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.2em;
+  line-height: 1;
+}
+blockquote cite {
+  display: block;
+  margin-top: .6em;
+  text-align: right;
+  font-size: var(--fs-sm);
+  font-style: normal;
+}
+blockquote cite::before { content: "— "; }
+
+h2 {
+  clear: both;
+  margin-top: 2.2lh !important;
+  font-weight: 750;
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Danh sách dạng sổ cái: tên … năm */
+.ledger li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding: .5em 0 .35em;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+.ledger li + li { border-top: 1px dotted var(--faint); }
+.ledger a { text-decoration: none; }
+.ledger a:hover { text-decoration: underline wavy 1px; }
+.ledger em { font-weight: 500; }
+.ledger .date { flex: none; font-weight: 500; font-variant-numeric: lining-nums; }
+
+/* ---------- Chân trang ---------- */
+.colophon { margin-top: 4.5rem; }
+
+/* Mục lục có chấm nối + số La Mã */
+.toc ol { display: grid; gap: .8rem; counter-reset: ch; }
+.toc li { counter-increment: ch; display: flex; }
+.toc a {
+  flex: 1;
+  display: flex;
+  gap: .5rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-decoration: none;
+  transition: transform .1s ease;
+}
+.toc a:hover { transform: translateX(4px); text-decoration: none; }
+.toc a::before {
+  content: "";
+  order: 2;
+  flex: 1;
+  background-image: radial-gradient(circle, currentColor 18%, transparent 20%);
+  background-size: .55em .55em;
+  background-repeat: space no-repeat;
+  background-position: 0 78%;
+}
+.toc a::after { content: counter(ch, upper-roman); order: 3; }
+
+.footer-bar {
+  margin-top: 3rem;
+  padding: .9em 0 .75em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  border-top: 2px solid var(--faint);
+  border-bottom: 2px solid var(--faint);
+  font-size: var(--fs-sm);
+  line-height: 1;
+}
+.elsewhere { display: flex; flex-wrap: wrap; gap: .4em 1.2em; }
+.elsewhere a { text-decoration: none; font-weight: 500; }
+.elsewhere a:hover { text-decoration: underline wavy 1px; }
+
+.mode-toggle {
+  flex: none;
+  width: 1.7rem; height: 1.7rem;
+  padding: 0;
+  background: none; border: 0;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.mode-toggle:hover { transform: scale(1.15) rotate(12deg); }
+.mode-toggle svg {
+  width: 100%; height: 100%;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+}
+.mode-toggle .moon { display: none; }
+:root[data-mode="dark"] .mode-toggle .sun { display: none; }
+:root[data-mode="dark"] .mode-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .mode-toggle .sun { display: none; }
+  :root:not([data-mode]) .mode-toggle .moon { display: block; }
+}
+
+.edition {
+  margin: 1.4rem 0 1rem;
+  text-align: center;
+  font-size: .85rem;
+  font-style: italic;
+  opacity: .75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Trang chủ + trang con ---------- */
+.defs { position: absolute; width: 0; height: 0; }
+
+h1 {
+  font-style: normal;
+  font-variation-settings: "SOFT" 100;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.28;            /* đủ chỗ cho dấu của Ặ, Ọ, Á */
+  filter: url(#rough);
+}
+h1 span { display: block; white-space: nowrap; }
+
+.home .page { align-self: center; padding-block: var(--pad); }
+.home .masthead { margin-bottom: 2.6rem; }
+.home h1 { font-size: clamp(2.2rem, 12.6vw, 4.3rem); margin: 0; }
+.home .subtitle { margin-top: .5rem; font-style: normal; font-weight: 700; font-size: 1.65rem; }
+.home .toc ol { gap: 1.1rem; }
+
+.inner h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); margin: 0; }
+.chapter { font-weight: 700; letter-spacing: .08em; }
+
+.lede::first-letter {            /* chữ cái đầu nhô lên, cùng chân với dòng đầu */
+  float: none;
+  margin: 0;
+  font-style: normal;
+  font-variation-settings: "SOFT" 100;
+  font-size: 2.7em;
+  line-height: .8;
+}
+
+.ledger strong { font-weight: 650; }
+.content h2 + p, .content h2 + .ledger { margin-top: .6lh; }
+
+.sign-off { margin-top: 3.5rem; display: grid; justify-items: center; gap: .6rem; }
+.sign-off .edition { margin: 0; font-size: var(--fs-sm); font-style: normal; font-weight: 700; opacity: 1; text-decoration: none; }
+.sign-off a.edition:hover { text-decoration: underline wavy 1px; }
+
+.controls { display: flex; gap: 1.1rem; }
+.lang-toggle {
+  width: 1.7rem; height: 1.7rem;
+  padding: 0;
+  background: none; border: 0;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.lang-toggle:hover { transform: scale(1.15) rotate(-12deg); }
+.lang-toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+
+/* Hạt sáng li ti trên nền tối */
+:root { --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .92  .55 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root[data-mode="dark"] body { background-image: var(--grain-dark); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) body { background-image: var(--grain-dark); }
+}
+
+/* ---------- Chữ kiểu sách in cổ ---------- */
+.content h2 { font-weight: 500; letter-spacing: .09em; }
+.home .subtitle { font-weight: 500; font-style: italic; }
+.chapter, .sign-off .edition { font-weight: 500; }
+.content a { font-weight: inherit; }
+
+.ledger li { font-size: 1.2rem; }
+.ledger li > span:first-child { font-style: italic; }
+.ledger strong { font-style: normal; font-weight: 500; font-size: 1.08em; }
+
+/* Thanh liên hệ cuối trang */
+.footer-bar { margin: 0 0 2.6rem; font-size: 1.3rem; }
+.social { display: flex; gap: .85rem; }
+.social a { display: block; width: 1.75rem; height: 1.75rem; transition: transform .15s ease; }
+.social a:nth-child(odd):hover { transform: scale(1.15) rotate(5deg); }
+.social a:nth-child(even):hover { transform: scale(1.15) rotate(-5deg); }
+.social svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.content .source { margin-top: .4lh; font-style: italic; }
+
+/* Chân dung: khung dọc 3:4 ở góc trái, đủ hai vai, hình tròn phía sau, phần dư nằm trên đầu */
+.avatar {
+  position: relative;
+  float: left;
+  width: 42%;
+  aspect-ratio: 3 / 4;
+  margin: .1rem 1.2rem .2rem 0;
+  border: 1px solid var(--disc);
+  overflow: hidden;
+}
+.avatar::before {
+  content: "";
+  position: absolute; left: 8%; top: 17%;
+  width: 84%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--disc);
+}
+.avatar img {
+  position: absolute; left: 0; bottom: 0;
+  display: block;
+  width: 100%; height: auto;
+}
+.content > .avatar + * { margin-top: 0; }
+:root { --disc: #c9bfa8; }
+:root[data-mode="dark"] { --disc: #ee5846; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode]) { --disc: #ee5846; } }
+
+/* Chức danh trên trang chủ: cùng font và nét sần với tên */
+.home .subtitle {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  filter: url(#rough-sm);
+}
+
+/* Mục lục và số phiên bản: cùng font với tên */
+.toc a, .sign-off .edition {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* Tiêu đề mục và số chương trong About, Work */
+.content h2, .chapter {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+}
+.content h2 { font-size: 1.4rem; letter-spacing: .05em; }
+
+/* ---------- Một font cho cả trang, cả hai ngôn ngữ: Fraunces ---------- */
+body {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 400;
+  font-size: 1.14rem;
+  line-height: 1.62;
+  -webkit-text-stroke: 0;
+}
+.content a, .elsewhere a { font-weight: 400; }
+.ledger li { font-size: 1rem; line-height: 1.45; }
+.ledger strong { font-weight: 600; font-size: 1.04em; }
+.ledger .date { font-weight: 400; }
+.footer-bar { font-size: 1.12rem; }
+
+/* Hàng biểu tượng: GitHub, LinkedIn, Email, CV */
+.footer-bar { justify-content: center; }
+.social { gap: 1.9rem; }
+
+/* Danh sách kiểu mục lục sách: nét thanh, chấm dẫn tới năm, mực hơi sờn */
+.content h2 { filter: url(#rough-sm); }
+.ledger { filter: url(#rough-text); font-variation-settings: "SOFT" 100, "opsz" 60; }
+.ledger li { display: block; padding: 0; font-size: 1.12rem; line-height: 1.4; }
+.ledger li + li { margin-top: .75em; border: 0; }
+.ledger .entry { display: flex; align-items: baseline; align-items: last baseline; gap: .45rem; }
+.ledger strong { flex: 1; overflow-x: clip; font-weight: 450; font-size: 1em; }
+.ledger strong::after {           /* hàng chấm bắt đầu ngay sau chữ cuối, kể cả khi tên xuống dòng */
+  content: "";
+  display: inline-block;
+  width: 100%; margin: 0 -100% 0 .4em;
+  border-bottom: 1.5px dotted; opacity: .55;
+  transform: translateY(-.1em);
+}
+.ledger .date { flex: none; }
+.ledger .where { font-style: italic; font-size: .93em; font-variation-settings: "SOFT" 100, "opsz" 17; }  /* trên 18 chữ h nghiêng bị uốn khó đọc */
+
+/* ---------- Bản tiếng Anh: IM Fell English ----------
+   Font này không có dấu tiếng Việt và chỉ có một độ đậm, nên bản tiếng Việt dùng Fraunces. */
+:root[lang="en"] body,
+:root[lang="en"] :is(h1, .home .subtitle, .toc a, .sign-off .edition, .content h2, .chapter, .lede)  { font-family: "IM Fell English", Georgia, serif; font-weight: 400; }
+:root[lang="en"] .lede::first-letter { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: 3em; }
+:root[lang="en"] body { font-size: 1.3rem; line-height: 1.45; font-synthesis: none; }
+:root[lang="en"] .inner h1 { font-size: clamp(3rem, 13vw, 4.1rem); }
+:root[lang="en"] .home h1 { font-size: clamp(2.2rem, 12.6vw, 4.05rem); }
+:root[lang="en"] .content h2 { font-size: 1.6rem; }
+:root[lang="en"] .toc a, :root[lang="en"] .sign-off .edition { font-size: 1.25rem; }
+:root[lang="en"] .ledger { filter: none; }        /* nét chữ vốn đã sờn sẵn */
+:root[lang="en"] .ledger li { font-size: 1.28rem; line-height: 1.3; }
+:root[lang="en"] .ledger strong { font-weight: 400; }
+:root[lang="en"] .ledger .where { font-size: .95em; }
+
+/* ---------- Khung xem CV: mở ngay trên trang ---------- */
+html:has(dialog.cv[open]) { overflow: hidden; }
+.cv {
+  width: 100%; height: 100dvh;
+  max-width: none; max-height: none;
+  border: 0;
+  background: var(--paper); color: inherit;
+  background-image: inherit;               /* cùng vân giấy với trang */
+  outline: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.cv::backdrop { background: var(--paper); }
+.cv header {
+  position: sticky; top: 0; z-index: 1;
+  display: grid; grid-template-columns: 1.7rem 1fr 1.7rem; align-items: center;
+  padding: .85rem clamp(1.1rem, 4vw, 2rem);
+  background: var(--paper);
+  background-image: inherit;
+  border-bottom: 1px solid var(--faint);
+}
+.cv h2 {
+  margin: 0 !important;                   /* quy tắc h2 chung có !important */
+  font-size: 1.3rem; font-weight: 600; font-variation-settings: "SOFT" 100;
+  text-align: center; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3;
+  filter: url(#rough-sm);
+}
+:root[lang="en"] .cv h2 { font-size: 1.5rem; font-weight: 400; }
+.cv header :is(a, button) {
+  width: 1.7rem; height: 1.7rem; padding: 0;
+  background: none; border: 0; color: inherit; cursor: pointer;
+  transition: transform .15s ease;
+}
+.cv header :is(a, button):hover { transform: scale(1.15); color: var(--accent); }
+.cv header svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cv-sheets {
+  display: grid; justify-items: center; gap: clamp(1rem, 3vw, 2.2rem);
+  padding: clamp(.8rem, 3vw, 2.4rem) clamp(.6rem, 3vw, 2rem) 3.5rem;
+}
+.cv-sheet {
+  position: relative;
+  width: min(100%, 54rem);
+  background: #fffdf8;                     /* tờ giấy sáng, cả ở chế độ tối */
+  box-shadow: 0 1px 2px rgba(23, 21, 15, .22), 0 14px 34px -14px rgba(23, 21, 15, .4);
+}
+.cv-sheet img { display: block; width: 100%; height: auto; }
+.cv-sheet a { position: absolute; border-radius: 2px; }
+.cv-sheet a:hover { background: rgba(180, 68, 27, .16); }
+.cv-sheet a:active { position: absolute; }
+@media (prefers-reduced-motion: no-preference) {
+  .cv[open] .cv-sheet { animation: cv-rise .4s ease-out both; }
+  .cv[open] .cv-sheet + .cv-sheet { animation-delay: .07s; }
+  @keyframes cv-rise { from { opacity: 0; transform: translateY(22px); } }
+}
+@media (max-width: 499px) {                /* điện thoại: tờ giấy tràn hết bề ngang cho chữ to nhất có thể */
+  .cv-sheets { padding-inline: 0; }
+}
+@media (min-width: 1100px) {               /* màn hình rộng: hai trang cạnh nhau như cuốn sách mở */
+  .cv-sheets:has(.cv-sheet + .cv-sheet) {
+    grid-template-columns: repeat(2, minmax(0, 54rem));
+    justify-content: center; gap: 0;
+    padding-inline: clamp(1rem, 2.5vw, 2.4rem);
+  }
+  .cv-sheets:has(.cv-sheet + .cv-sheet) .cv-sheet { width: 100%; }
+  .cv-sheet + .cv-sheet::before, .cv-sheet:has(+ .cv-sheet)::after {   /* bóng ở gáy sách */
+    content: ""; position: absolute; inset-block: 0; width: 5%;
+    pointer-events: none;
+  }
+  .cv-sheet + .cv-sheet::before { left: 0; background: linear-gradient(to right, rgba(23, 21, 15, .16), transparent); }
+  .cv-sheet:has(+ .cv-sheet)::after { right: 0; background: linear-gradient(to left, rgba(23, 21, 15, .1), transparent); }
+}
+
+/* ---------- About, Work: cột chữ rộng khoảng 4/10 màn hình trên máy tính ---------- */
+@media (min-width: 1000px) {
+  .inner .page { width: calc(clamp(500px, 40vw, 48rem) + 2 * var(--pad)); }
+  .inner .avatar { width: clamp(13rem, 34%, 16.5rem); margin-right: 1.8rem; }
+}
+
+/* ---------- Experience: vài dòng mô tả dưới mỗi công việc ---------- */
+.ledger .note { margin: .3em 0 0; font-size: .96em; }
+.ledger li:has(.note) + li { margin-top: 1.4em; }
+
+/* ---------- Contact ---------- */
+.content p + .ledger { margin-top: 1.4lh; }
+.ledger .date a { text-decoration: underline 1px; text-underline-offset: .2em; }

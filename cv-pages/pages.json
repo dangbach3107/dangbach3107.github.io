@@ -1,0 +1,54 @@
+[
+ {
+  "src": "1.svg",
+  "width": 595.28,
+  "height": 841.89,
+  "links": [
+   {
+    "href": "mailto:dnbach3107@gmail.com",
+    "box": [
+     29.763,
+     8.178,
+     18.552,
+     1.43
+    ]
+   },
+   {
+    "href": "https://linkedin.com/in/dangbach3107",
+    "box": [
+     53.095,
+     8.178,
+     6.75,
+     1.43
+    ]
+   },
+   {
+    "href": "https://github.com/dangbach3107",
+    "box": [
+     64.624,
+     8.178,
+     5.613,
+     1.43
+    ]
+   },
+   {
+    "href": "https://github.com/dangbach3107/132-RealEstate-BuildPhase",
+    "box": [
+     87.411,
+     52.695,
+     5.613,
+     1.77
+    ]
+   },
+   {
+    "href": "https://github.com/dangbach3107/Visual_Question_Answering",
+    "box": [
+     87.411,
+     58.301,
+     5.613,
+     1.77
+    ]
+   }
+  ]
+ }
+]

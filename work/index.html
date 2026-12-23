@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-vi="Dự án | Đặng Ngọc Bách">Work | Bach Dang Ngoc</title>
+  <meta name="description" content="Projects by Bach Dang Ngoc, AI engineer.">
+  <meta property="og:title" content="Work | Bach Dang Ngoc">
+  <meta property="og:description" content="Projects by Bach Dang Ngoc, AI engineer.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { var m = localStorage.getItem("mode"); if (m) document.documentElement.dataset.mode = m; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400..600,100&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=31">
+</head>
+<body class="inner">
+  <a class="skip-link" href="#nav" data-vi="Tới mục lục">Jump to navigation</a>
+  <!-- Filter that roughens the edges of large lettering, like worn metal type -->
+  <svg class="defs" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="rough-sm"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter><filter id="rough-text" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="page">
+    <header class="masthead">
+      <p class="chapter">III</p>
+      <h1 data-vi="Dự án">Work</h1>
+    </header>
+
+    <main class="content">
+      <h2>HomeValue AI</h2>
+      <p data-vi="Ước tính giá một căn nhà ở ba mức thấp, trung bình và cao, dựa trên tin đăng và các bất động sản tương tự. Phía sau là các luồng thu thập, phân tích tin đăng và phát hiện tin trùng, backend FastAPI và một chatbot tiếng Việt.">Estimates what a home is worth as a low, middle and high price, using listings and comparable properties. Behind it are pipelines that crawl and parse listings and catch duplicates, a FastAPI backend and a chatbot that speaks Vietnamese.</p>
+      <p class="source"><a href="https://github.com/dangbach3107/132-RealEstate-BuildPhase" data-vi="Mã nguồn trên GitHub">Code on GitHub</a></p>
+
+      <h2 data-vi="Hỏi đáp về hình ảnh">Visual Question Answering</h2>
+      <p data-vi="Đặt câu hỏi về một bức ảnh và nhận câu trả lời. Mình tự huấn luyện mô hình CNN + LSTM từ đầu, so sánh cách tách theo từ và theo mảnh từ, thử chưng cất tri thức, rồi cho mô hình chạy thời gian thực trên một trang web.">Ask a question about a picture and get an answer. I trained the CNN + LSTM model from scratch, compared word and subword tokenization, tried knowledge distillation, and served it through a web page in real time.</p>
+      <p class="source"><a href="https://github.com/dangbach3107/Visual_Question_Answering" data-vi="Mã nguồn trên GitHub">Code on GitHub</a></p>
+
+      <h2 data-vi="Phân loại nguồn nhiễu 4G">4G interference sources</h2>
+      <p data-vi="Tìm nguyên nhân gây nhiễu trên mạng di động khi dữ liệu mẫu rất ít và rất lệch. Hệ thống kết hợp đặc trưng phổ, KNN, lan truyền nhãn và luật chuyên gia. Thực hiện trong chương trình Viettel AI Fresher.">Finds what is causing interference on a mobile network from very few, very uneven examples. It combines spectral features, KNN, label propagation and expert rules. Made during the Viettel AI Fresher Program.</p>
+
+      <h2 data-vi="Phân bổ tài sản">Asset allocation</h2>
+      <p data-vi="Đánh giá mức chịu rủi ro của nhà đầu tư bằng XGBoost, rồi chia và tái cân bằng danh mục cổ phiếu, trái phiếu bằng Hierarchical Risk Parity. Thực hiện tại VinSmart Future.">Profiles an investor’s risk with XGBoost, then splits and rebalances a portfolio of stocks and bonds using Hierarchical Risk Parity. Made at VinSmart Future.</p>
+    </main>
+
+    <footer class="colophon">
+      <div class="footer-bar">
+        <nav class="social" aria-label="Links">
+          <a href="https://github.com/dangbach3107" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/dangbach3107" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5"/><path d="M7.6 10.8v6M7.6 7.4v.1M11.6 16.8v-6M11.6 13.6c0-1.7 1-2.8 2.5-2.8s2.4 1 2.4 2.8v3.2"/></svg>
+          </a>
+          <a href="mailto:dnbach3107@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.4 6.2 8.6 6.9 8.6-6.9"/></svg>
+          </a>
+          <a href="../cv.pdf" aria-label="CV (PDF)" title="CV (PDF)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.2zM13.8 2.5v5.7h5.7M8.3 12.6h7.4M8.3 16.4h7.4"/></svg>
+          </a>
+        </nav>
+      </div>
+      <div class="sign-off" id="nav">
+        <a class="edition" href="../" data-vi="Đặng Ngọc Bách, v. I">Bach Dang Ngoc, v. I</a>
+        <div class="controls">
+        <button class="lang-toggle" type="button" lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><ellipse cx="12" cy="12" rx="3.9" ry="8.8"/><path d="M3.2 12h17.6M4.6 7.4h14.8M4.6 16.6h14.8"/></svg>
+        </button>
+        <button class="mode-toggle" type="button" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>
+            <path class="moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/>
+          </svg>
+        </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../site.js?v=31"></script>
+</body>
+</html>
